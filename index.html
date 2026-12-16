@@ -206,7 +206,7 @@ summary{cursor:pointer}
     <div><label for="fin">📌 Informações</label><input id="fin" placeholder="Opcional" autocomplete="off"></div>
   </div>
   <button class="pri" id="fsave">Salvar conta fixa</button>
-  <p class="meta" style="margin:10px 0 0">O app cria a cobrança do mês atual e do próximo. Se o dia deste mês já passou, a primeira vem no mês seguinte.</p>
+  <p class="meta" style="margin:10px 0 0">O app cria a cobrança do mês atual. A do mês seguinte só aparece quando faltar até 7 dias (ou o aviso antecipado). Se o dia deste mês já passou, a primeira vem no mês seguinte.</p>
 </div>
 <div id="flist"></div>
 </section>
@@ -370,9 +370,11 @@ function persistF(){try{localStorage.setItem(FK,JSON.stringify(fix))}catch(e){}}
 function ymOf(y,m){return y+"-"+("0"+(m+1)).slice(-2)}
 function fdate(y,m,day){var last=new Date(y,m+1,0).getDate();return y+"-"+("0"+(m+1)).slice(-2)+"-"+("0"+Math.min(day,last)).slice(-2)}
 function skipFix(id,ym){fix.forEach(function(f){if(f.id===id){f.skip=f.skip||[];f.skip.push(ym)}});persistF()}
-function genFix(){var n=new Date(),ch=false;
+function genFix(){var n=new Date(),ch=false,cur=ymOf(n.getFullYear(),n.getMonth()),b4=items.length;
+ items=items.filter(function(i){if(!i.fixId||i.paid)return true;var f=fix.filter(function(x){return x.id===i.fixId})[0];return!f||i.ym<=cur||days(i.date)<=Math.max(7,f.remind)});
+ if(items.length!==b4)ch=true;
  [0,1].forEach(function(o){var d=new Date(n.getFullYear(),n.getMonth()+o,1),y=d.getFullYear(),m=d.getMonth(),ym=ymOf(y,m);
-  fix.forEach(function(f){if(!f.active||ym<f.from||(f.skip||[]).indexOf(ym)>-1)return;
+  fix.forEach(function(f){if(!f.active||ym<f.from||(f.skip||[]).indexOf(ym)>-1||(o===1&&days(fdate(y,m,f.day))>Math.max(7,f.remind)))return;
    if(items.some(function(i){return i.fixId===f.id&&i.ym===ym}))return;
    items.push({id:String(Date.now())+"-f"+items.length,name:f.name,value:f.value,date:fdate(y,m,f.day),remind:f.remind,note:"",info:f.info||"",paid:false,fixId:f.id,ym:ym});ch=true})});
  if(ch)persist()}
