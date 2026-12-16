@@ -2,767 +2,120 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<title>Agenda de Contas a Pagar</title>
+<meta name="description" content="Agenda de contas a pagar com fornecedores, valores, vencimentos, lembretes, histórico e relatório de gastos.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101c2e">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ConferePro">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="format-detection" content="telephone=no">
-<title>ConferePro</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
-<style>
-:root{--bg:#eceff3;--sf:#fff;--ink:#101c2e;--mut:#5d6b7e;--ln:#d9dee6;--pri:#0b3d91;--nf:#0e7c6b;--rc:#c2570c;--ok:#16794a;--bad:#c0262d;--r:14px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;padding:env(safe-area-inset-top) 0 0;-webkit-text-size-adjust:100%}
-button,input,select{font:inherit;color:inherit}
-#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
-header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
-header h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.02em;flex:1}
-header small{display:block;font-weight:400;font-size:12px;opacity:.7;margin-top:-2px}
-.badge{font-size:12px;padding:4px 9px;border-radius:99px;background:#ffffff1f;white-space:nowrap}
-.badge.live{background:#1f9d62}.badge.off{background:#8a5a12}.badge.con{background:#3b5aa8}
-.menubtn{background:none;border:0;color:#fff;font-size:24px;line-height:1;padding:4px 8px;cursor:pointer}
-#menu{position:absolute;right:10px;top:52px;background:var(--sf);color:var(--ink);border-radius:12px;box-shadow:0 8px 30px #0004;min-width:210px;overflow:hidden;display:none}
-#menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:13px 16px;border-bottom:1px solid var(--ln);cursor:pointer}
-#menu button:last-child{border:0}
-main{flex:1;padding:14px 14px 100px}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--ln);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
-nav div{display:flex;width:100%;max-width:560px}
-nav button{flex:1;min-width:0;background:none;border:0;padding:9px 0 8px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-nav button.on{color:var(--pri);font-weight:600}
-nav svg{width:22px;height:22px}
-nav.six button{font-size:9.5px;letter-spacing:-.2px;padding-left:0;padding-right:0}nav.six svg{width:20px;height:20px}
-.card{background:var(--sf);border-radius:var(--r);padding:14px;margin-bottom:12px;border:1px solid var(--ln)}
-.card h2,.card h3{margin:0 0 10px;font-size:17px}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input,select{width:100%;padding:12px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
-input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto}
-input:focus,select:focus{outline:none;border-color:var(--pri)}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-.btn{border:0;border-radius:11px;padding:13px 16px;background:var(--pri);color:#fff;font-weight:600;cursor:pointer;width:100%;margin-top:12px}
-.btn:disabled{opacity:.4}.btn.sec{background:#e4e9f1;color:var(--ink)}.btn.bad{background:var(--bad)}.btn.ok{background:var(--ok)}
-.btn.sm{width:auto;padding:8px 12px;font-size:14px;margin:0}
-.rc{background:#e1f4ea;color:var(--ok);border:0;border-radius:8px;padding:7px 11px;font-weight:600;cursor:pointer;font-size:14px}.rc.on{background:var(--ok);color:#fff}
-.chk{width:32px;height:32px;border-radius:50%;border:2px solid #b8c1ce;background:#fff;flex:none;display:grid;place-items:center;font-size:18px;color:#fff;cursor:pointer;padding:0;margin-right:10px}.chk.on{background:var(--ok);border-color:var(--ok)}
-.chips{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto}
-.chip{border:1.5px solid var(--ln);background:var(--sf);border-radius:99px;padding:7px 14px;white-space:nowrap;cursor:pointer}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:12px}
-.kpis>*{min-width:0}.kpi span{font-size:12px;color:var(--mut)}.kpi b{display:block;font-size:clamp(17px,5.4vw,21px);margin-top:2px;letter-spacing:-.02em;overflow-wrap:anywhere}
-.it>div:first-child{min-width:0;overflow-wrap:anywhere}
-.kpi.hero{grid-column:1/-1;background:var(--ink);color:#fff}.kpi.hero span{color:#ffffffb0}.kpi.hero b{font-size:32px}
-.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--ln);margin:8px 0}
-.bar i{display:block;height:100%;transition:width .25s}.bar .c{background:#9aa5b5}.bar .a{background:var(--nf)}.bar .b{background:var(--rc)}
-.leg{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
-.nfc{color:var(--nf)}.rcc{color:var(--rc)}
-.stat{font-size:14px;font-weight:600;padding:8px 10px;border-radius:9px;margin-top:8px;background:#eef1f6}
-.stat.ok{background:#e1f4ea;color:var(--ok)}.stat.bad{background:#fbe5e6;color:var(--bad)}
-.calc{display:flex;justify-content:space-between;font-size:14px;background:#eef1f6;border-radius:9px;padding:9px 11px;margin-top:10px}
-.it{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln);font-size:15px}
-.it:first-of-type{border-top:0}
-.it small{display:block;color:var(--mut);font-size:13px}
-.q{font-weight:700;white-space:nowrap;text-align:right}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.lk{background:none;border:0;color:var(--pri);font-weight:600;cursor:pointer;padding:4px 2px}.lk.bad{color:var(--bad)}
-.empty{text-align:center;color:var(--mut);padding:30px 10px}
-.ntop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.ntop b{font-size:17px}.ntop span{color:var(--mut);font-size:13px}
-#modal{position:fixed;inset:0;background:#0008;z-index:50;display:none;align-items:flex-end;justify-content:center}
-#modal .box{background:var(--sf);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-#modal h3{margin:0 0 6px;font-size:19px}
-textarea{width:100%;min-height:260px;border:1.5px solid var(--ln);border-radius:10px;padding:10px;font:16px/1.45 ui-monospace,Menlo,monospace}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
-#toast.on{opacity:1}
-.login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px;max-width:420px;margin:0 auto}
-.login h1{font-size:40px;letter-spacing:-.04em;margin:0 0 4px;font-weight:800}
-.login p{color:var(--mut);margin:0 0 20px}
-.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
-.pw{position:relative}.pw input{padding-right:84px}
-.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--pri);font-weight:600;padding:10px;cursor:pointer;font-size:14px}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="app"></div>
-<div id="modal"></div>
-<div id="toast"></div>
+<main>
+<h1>📒 Minha Agenda de Contas</h1>
+<section id="v-home">
+<div class="row" style="margin-bottom:14px"><button class="pri" id="goNew" style="margin:0">+ Nova conta</button><button class="pri" id="goLemb" style="margin:0">+ Lembrete</button></div>
+<div id="alerts" hidden></div>
+<div id="vencer" class="vencer"></div>
+<div id="lhome"></div>
+<div id="agenda"></div>
+<div style="display:none" aria-hidden="true">
+<div class="sum">
+  <div><small>Em aberto</small><strong id="sOpen">R$ 0,00</strong></div>
+  <div><small>Atrasado</small><strong id="sLate" style="color:var(--red)">R$ 0,00</strong></div>
+  <div><small>Próx. 7 dias</small><strong id="sWeek">R$ 0,00</strong></div>
+</div>
 
-<script>
-/* ConferePro · versão offline: todos os dados ficam na memória do aparelho (localStorage). Sem internet, sem Firebase. */
+<div class="card dash">
+  <strong>📊 Painel</strong>
+  <h3>Progresso dos pagamentos</h3>
+  <div class="pwrap"><div id="pbar"></div></div>
+  <div id="ptxt"></div>
+  <h3>🔔 Próximos lembretes</h3>
+  <div class="chips" id="chips"></div>
+  <h3>Quanto devo por fornecedor</h3>
+  <div id="sup"></div>
+</div>
 
-/* ===== Utilidades ===== */
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const num=v=>{let s=String(v).trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isNaN(n)?0:n};
-const int=v=>Math.max(0,parseInt(v,10)||0);
-const todayISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const fmtD=d=>d?d.split('-').reverse().join('/'):'';
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const ss={get:(k,d)=>{try{const v=sessionStorage.getItem(k);return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
-function clean(a){
-  return(Array.isArray(a)?a:[]).filter(n=>n&&typeof n==='object'&&n.id).map(n=>{
-    if(!n.exp&&!n.sale&&!n.goal){
-      n.items=(Array.isArray(n.items)?n.items:[]).filter(i=>i&&typeof i==='object').map(i=>({...i,id:i.id||uid(),product:String(i.product||''),brand:String(i.brand||''),buy:Math.max(0,+i.buy||0),sell:Math.max(0,+i.sell||0),qtyTotal:int(i.qtyTotal),qtyNF:int(i.qtyNF),qtyRC:int(i.qtyRC),nodiv:!!i.nodiv}));
-      n.date=n.date||todayISO();n.supplier=String(n.supplier||'Sem fornecedor');
-    }
-    return n;
-  });
-}
-const typing=()=>/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
-const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(!ls.w){ls.w=1;setTimeout(()=>toast('Atenção: não foi possível salvar no aparelho (armazenamento cheio ou bloqueado).'),0)}}}};
-/* Ícones embutidos (funcionam sem internet) */
-const IC={
-'layout-dashboard':'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
-'clipboard-check':'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
-'calendar-check':'<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
-'history':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
-'wallet':'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
-'target':'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'};
-const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]||''}</svg>`;
-function icons(){}
-let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
-async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cp:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'p:'+s}}
-function modal(h){const m=$('modal');m.innerHTML=`<div class="box">${h}</div>`;m.style.display='flex';m.onclick=e=>{if(e.target===m)closeModal()}}
-function closeModal(){$('modal').style.display='none';$('modal').innerHTML=''}
-let confirmFn=null;
-function confirmBox(msg,fn,label='Confirmar'){confirmFn=fn;modal(`<h3>Confirmação</h3><p>${msg}</p><button class="btn bad" onclick="const f=confirmFn;closeModal();f&&f()">${label}</button><button class="btn sec" onclick="closeModal()">Cancelar</button>`)}
+</div>
+</section>
 
-/* ===== Estado ===== */
-const S={
-  notes:clean(ls.get('cp_notes',[])),
-  draft:(()=>{const d=ls.get('cp_draft',null);return d&&Array.isArray(d.items)?d:{step:1,date:todayISO(),supplier:'',items:[]}})(),
-  user:(()=>{let u=null;try{u=JSON.parse(ss.get('cp_sess',''))}catch(e){}if(!u)u=ls.get('cp_keep',null);return u&&(u.role==='admin'||u.role==='staff')?u:null})(),
-  tab:ss.get('cp_tab',null),period:ls.get('cp_period','7'),rp:ls.get('cp_rp2','week'),rF:ls.get('cp_rf',''),rT:ls.get('cp_rt',''),sync:'local',romDate:todayISO()
-};
-const isAdmin=()=>S.user&&S.user.role==='admin';
-const vis=()=>S.notes.filter(n=>!n.del&&!n.exp&&!n.sale&&!n.goal);
-const exps=()=>S.notes.filter(n=>!n.del&&n.exp);
-function persist(){
-  ls.set('cp_notes',S.notes);
-  if(!S.big&&JSON.stringify(S.notes).length>800000){S.big=1;setTimeout(()=>toast('Muitos dados guardados. Considere limpar notas antigas pelo menu.'),300)}
-}
-function saveDraft(){ls.set('cp_draft',S.draft)}
-/* Nova abertura do app: se o rascunho estiver vazio, volta para a etapa inicial (data e fornecedor) */
-if(!ss.get('cp_open',null)){
-  if(!S.draft.items||!S.draft.items.length)S.draft={step:1,date:todayISO(),supplier:'',items:[]};
-  saveDraft();ss.set('cp_open','1');
-}
+<section id="v-contas" hidden>
+<div class="card">
+  <strong id="formTitle">Nova conta</strong>
+  <label for="fn">Fornecedor</label>
+  <input id="fn" placeholder="Ex.: Distribuidora Silva" autocomplete="off">
+  <div class="row">
+    <div><label for="vl">Valor (R$)</label><input id="vl" inputmode="decimal" placeholder="0,00"></div>
+    <div><label for="dt">Vencimento</label><input id="dt" type="date"></div>
+  </div>
+  <div class="row">
+    <div><label for="rm">Lembrar</label>
+      <select id="rm"><option value="0">No dia</option><option value="1">1 dia antes</option><option value="3" selected>3 dias antes</option><option value="7">7 dias antes</option></select></div>
+    <div><label for="ob">Observação</label><input id="ob" placeholder="Opcional"></div>
+  </div>
+  <label for="inf">📌 Informações para não esquecer</label>
+  <input id="inf" placeholder="Ex.: pagar por PIX, ligar para negociar, juros..." autocomplete="off">
+  <div class="row">
+    <div><label for="rpt">🔁 Repetir (só ao criar)</label><select id="rpt"><option value="none">Não repete</option><option value="mensal">Todo mês</option><option value="semanal">Toda semana</option></select></div>
+    <div><label for="npar">Nº de parcelas</label><input id="npar" type="number" inputmode="numeric" min="2" max="60" placeholder="Opcional"></div>
+  </div>
+  <button class="pri" id="save">Salvar conta</button>
+</div>
 
-/* ===== Mesclagem (usada na importação de backup) ===== */
-const merge=(a,b)=>{const m=new Map();[...a,...b].forEach(n=>{const o=m.get(n.id);if(!o||(n.u||0)>(o.u||0))m.set(n.id,n)});return[...m.values()].filter(n=>!(n.del&&Date.now()-(n.u||0)>5184e6))};
-function setSync(){const b=$('sync');if(b){b.className='badge '+(navigator.onLine?'':'off');b.textContent='Salvo no aparelho'}}
-window.addEventListener('online',setSync);window.addEventListener('offline',setSync);
+<div class="tabs">
+  <button data-f="open" class="on">Em aberto</button>
+  <button data-f="paid">Pagas</button>
+  <button data-f="all">Todas</button>
+</div>
+<div id="list"></div>
+</section>
+<section id="v-lemb" hidden>
+<div class="card">
+  <strong id="lTitle">Novo lembrete</strong>
+  <label for="lt">O que você quer lembrar?</label>
+  <input id="lt" placeholder="Ex.: Ligar para o fornecedor" autocomplete="off">
+  <div class="row">
+    <div><label for="ld">Data</label><input id="ld" type="date"></div>
+    <div><label for="lh">Hora (opcional)</label><input id="lh" type="time"></div>
+  </div>
+  <label for="ln">Observação</label>
+  <input id="ln" placeholder="Opcional" autocomplete="off">
+  <button class="pri" id="lsave">Salvar lembrete</button>
+</div>
+<div id="llist"></div>
+</section>
+<section id="v-hist" hidden>
+<div class="vencer" id="htot" style="background:var(--okbg);color:var(--ok)"></div>
+<div class="htabs" id="htabs"><button data-h="all" class="on">Tudo</button><button data-h="c">Contas pagas</button><button data-h="l">Lembretes</button></div>
+<div id="hlist"></div>
+<details class="card" style="margin-top:14px"><summary><strong>💾 Backup dos dados</strong></summary>
+<p class="meta">Gere o backup, copie o texto e guarde (WhatsApp, e-mail, notas). Para restaurar, cole o texto aqui e toque em Importar. A importação substitui os dados atuais.</p>
+<textarea id="bk" rows="5" placeholder="O backup aparece aqui"></textarea>
+<div class="row" style="margin-top:10px"><button class="gray2" id="bkGen">Gerar backup</button><button class="gray2" id="bkImp">Importar</button></div>
+<div class="meta" id="bkMsg" style="margin-top:8px"></div></details>
+</section>
+<section id="v-rel" hidden>
+<div class="card">
+  <strong>📈 Relatório de gastos</strong>
+  <div class="row">
+    <div><label for="rf">De</label><input id="rf" type="date"></div>
+    <div><label for="rt">Até</label><input id="rt" type="date"></div>
+  </div>
+  <label for="rb">Considerar</label>
+  <select id="rb"><option value="venc">Data de vencimento (todas as contas)</option><option value="pag">Data do pagamento (só as pagas)</option></select>
+  <div class="htabs" id="rp" style="margin:12px 0 0"><button data-p="mes">Este mês</button><button data-p="ant">Mês passado</button><button data-p="30">Próx. 30 dias</button></div>
+</div>
+<div class="sum" id="rsum"></div>
+<div id="rlist"></div>
+</section>
+<p class="note">Os dados ficam salvos neste aparelho e navegador.</p>
+</main>
+<nav id="nav">
+  <button data-v="home" class="on">🏠<span>Início</span></button>
+  <button data-v="contas">📋<span>Contas</span></button>
+<button data-v="lemb">🔔<span>Lembretes</span></button>
+<button data-v="hist">📜<span>Histórico</span></button>
+<button data-v="rel">📈<span>Relatório</span></button>
+</nav>
 
-/* ===== Cálculos ===== */
-function tot(notes){
-  const t={inv:0,rev:0,items:0,units:0,notes:notes.length,NF:{u:0,inv:0,rev:0,it:0},RC:{u:0,inv:0,rev:0,it:0},U:{u:0,inv:0,rev:0,it:0},N:{u:0,inv:0,rev:0,it:0}};
-  notes.forEach(n=>n.items.forEach(i=>{
-    t.items++;t.units+=i.qtyTotal;t.inv+=i.buy*i.qtyTotal;t.rev+=i.sell*i.qtyTotal;
-    [['NF',i.qtyNF],['RC',i.qtyRC]].forEach(([k,q])=>{if(q>0){t[k].u+=q;t[k].it++;t[k].inv+=i.buy*q;t[k].rev+=i.sell*q}});
-    const rest=i.qtyTotal-i.qtyNF-i.qtyRC;if(i.nodiv){t.N.u+=i.qtyTotal;t.N.it++;t.N.inv+=i.buy*i.qtyTotal;t.N.rev+=i.sell*i.qtyTotal}else if(rest>0){t.U.u+=rest;t.U.it++;t.U.inv+=i.buy*rest;t.U.rev+=i.sell*rest}
-  }));
-  return t;
-}
-const pct=(l,r)=>r>0?(l/r*100).toFixed(1).replace('.',',')+'%':'—';
-
-/* ===== Login ===== */
-function renderLogin(){
-  $('app').innerHTML=`<div class="login" onkeydown="if(event.key==='Enter')doLogin(event)">
-  <h1>ConferePro</h1><p>Conferência de mercadorias e divisão entre Nova Fátima e Riachão.</p>
-  <label>Usuário ou e-mail</label><input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
-  <label>Senha</label>${pwField('lp','current-password')}
-  <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin-top:14px"><input type="checkbox" id="lk" style="width:22px;height:22px;flex:none"> Manter conectado neste aparelho</label>
-  <div class="err" id="le"></div><button class="btn" type="button" onclick="doLogin(event)">Entrar</button></div>`;
-}
-async function doLogin(e){
-  e&&e.preventDefault&&e.preventDefault();
-  const u=$('lu').value.trim().toLowerCase(),p=$('lp').value.trim();
-  if((u==='admin'||u==='admim')){
-    const stored=ls.get('cp_pwd',null),ph=await hash(p),ok=ph===(stored||await hash('12345'));
-    if(ok){S.user={role:'admin',name:'Administrador'};S.tab='resumo'}else return $('le').textContent='Usuário ou senha incorretos.';
-  }else if(u==='lojasvalentina'&&p==='1010'){S.user={role:'staff',name:'Funcionária'};S.tab='conferir'}
-  else return $('le').textContent='Usuário ou senha incorretos.';
-  ss.set('cp_sess',JSON.stringify(S.user));ls.set('cp_keep',$('lk').checked?S.user:null);render();
-}
-function logout(){S.user=null;S.tab=null;S.wk=0;S.wf='all';S.wq='';S.wAll=false;ss.set('cp_tab','');ss.set('cp_sess','');ls.set('cp_keep',null);render()}
-
-/* ===== Casca do app ===== */
-function render(){
-  if(!S.user){S.lastTab=null;return renderLogin()}
-  const keep=S.lastTab===S.tab?window.scrollY:0;
-  if(!S.tab)S.tab=isAdmin()?'resumo':'conferir';
-  if(!isAdmin()&&(S.tab==='resumo'||S.tab==='relatorio'||S.tab==='metas'))S.tab='conferir';
-  if(!['resumo','conferir','historico','relatorio','semana','metas'].includes(S.tab))S.tab='conferir';
-  ss.set('cp_tab',S.tab);ls.set('cp_period',S.period);
-  const tabs=[...(isAdmin()?[['resumo','Resumo','layout-dashboard']]:[]),['conferir','Conferir','clipboard-check'],['semana','Conferência','calendar-check'],['historico','Histórico','history'],...(isAdmin()?[['relatorio','Relatório','wallet'],['metas','Metas','target']]:[])];
-  $('app').innerHTML=`<header><h1>ConferePro<small>${esc(S.user.name)}</small></h1><span class="badge" id="sync"></span>
-  <button class="menubtn" onclick="toggleMenu(event)" aria-label="Menu">⋮</button>
-  <div id="menu">${isAdmin()?`<button onclick="pwdModal()">Alterar senha do administrador</button><button onclick="checkModal()">Verificar dados</button><button onclick="clearData()">Limpar dados</button><button onclick="restoreData()">Restaurar dados</button>`:''}<button onclick="backupModal()">Backup dos dados</button><button onclick="importModal()">Importar backup</button>${standalone()?'':'<button onclick="installApp()">Instalar app</button>'}<button onclick="logout()">Bloquear / Sair</button></div></header>
-  <main id="main"></main>
-  <nav class="${tabs.length>5?'six':''}"><div>${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" onclick="go('${t[0]}')">${ic(t[2])}<span>${t[1]}</span></button>`).join('')}</div></nav>`;
-  setSync();
-  ({resumo:vResumo,conferir:vConferir,historico:vHistorico,relatorio:vRelatorio,semana:vSemana,metas:vMetas})[S.tab]();
-  S.lastTab=S.tab;window.scrollTo(0,keep);
-}
-function go(t){S.tab=t;render();scrollTo(0,0)}
-function toggleMenu(e){e.stopPropagation();const m=$('menu');m.style.display=m.style.display==='block'?'none':'block'}
-document.addEventListener('click',()=>{const m=$('menu');if(m)m.style.display='none'});
-
-/* ===== Resumo ===== */
-function vResumo(){
-  const[fr,to]=rrange(),ns=vis().filter(n=>(!fr||n.date>=fr)&&(!to||n.date<=to)),t=tot(ns),lucro=t.rev-t.inv,sum=t.NF.u+t.RC.u+t.U.u+t.N.u||1;
-  const store=(k,nm,cl)=>`<div class="card"><h3 class="${cl}">${nm}</h3><div class="kpis" style="margin:0">
-   <div class="kpi"><span>Unidades · ${t[k].it} itens</span><b>${t[k].u}</b></div><div class="kpi"><span>Investido</span><b>${money(t[k].inv)}</b></div>
-   <div class="kpi"><span>Venda prevista</span><b>${money(t[k].rev)}</b></div><div class="kpi"><span>Lucro bruto</span><b>${money(t[k].rev-t[k].inv)}</b></div></div></div>`;
-  $('main').innerHTML=`${periodBar(ns.length)}
-  <div class="kpis"><div class="kpi hero"><span>Lucro bruto estimado</span><b>${money(lucro)}</b></div>
-  <div class="kpi"><span>Total investido</span><b>${money(t.inv)}</b></div><div class="kpi"><span>Venda estimada</span><b>${money(t.rev)}</b></div>
-  <div class="kpi"><span>Margem média</span><b>${pct(lucro,t.rev)}</b></div><div class="kpi"><span>Notas · Itens</span><b>${t.notes} · ${t.items}</b></div></div>
-  <div class="card"><h3>Divisão das unidades</h3><div class="bar"><i class="a" style="width:${t.NF.u/sum*100}%"></i><i class="b" style="width:${t.RC.u/sum*100}%"></i><i class="c" style="width:${t.U.u/sum*100}%"></i><i class="c" style="width:${t.N.u/sum*100}%;background:#cdd3dc"></i></div>
-  <div class="leg"><span class="nfc">Nova Fátima ${t.NF.u}</span><span class="rcc">Riachão ${t.RC.u}</span>${t.U.u?`<span style="color:var(--mut)">A dividir ${t.U.u}</span>`:''}${t.N.u?`<span style="color:var(--mut)">Não dividido ${t.N.u}</span>`:''}</div>
-  <div style="font-size:12px;color:var(--mut);margin-top:6px">Total ${t.units} un. = NF ${t.NF.u} + RC ${t.RC.u}${t.U.u?` + a dividir ${t.U.u}`:''}${t.N.u?` + não dividido ${t.N.u}`:''}</div></div>
-  ${t.U.u?`<div class="card" style="border-color:var(--bad);padding:8px 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-size:13px;min-width:0"><b style="color:var(--bad)">Aguardando divisão</b><br><span style="color:var(--mut)">${t.U.it} item(ns) · ${t.U.u} un. · Compra ${money(t.U.inv)}</span></div><button class="btn sm" style="margin:0;padding:4px 8px;font-size:11px;border-radius:6px;width:auto;flex:none" onclick="checkModal()">Ver itens sem divisão</button></div></div>`:''}
-    ${store('NF','Nova Fátima (NF)','nfc')}${store('RC','Riachão (RC)','rcc')}`;
-}
-
-/* ===== Semana: confirmar as mercadorias recebidas ===== */
-function wkRange(off){
-  const d=new Date(),f=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);const a=f(d);d.setDate(d.getDate()+6);return[a,f(d)];
-}
-function wkNotes(){const[a,z]=wkRange(S.wk||0);return S.wAll?vis():vis().filter(n=>n.date>=a&&n.date<=z)}
-function wkListHtml(){
-  const q=norm(S.wq||''),g={};let tot=0;
-  wkNotes().forEach(n=>n.items.forEach(i=>{tot++;
-    if(S.wf==='pend'&&i.rec)return;if(S.wf==='ok'&&!i.rec)return;
-    if(q&&!(norm(i.product).includes(q)||norm(i.brand).includes(q)))return;
-    const k=norm(n.supplier),o=g[k]=g[k]||{name:n.supplier,rows:[]};o.rows.push({n,i})}));
-  const gl=Object.values(g).sort((x,y)=>x.name.localeCompare(y.name));S.grp=gl.map(o=>o.rows.map(r=>[r.n.id,r.i.id]));
-  if(!gl.length)return`<div class="empty">${tot?(q?'Nenhum item encontrado para "'+esc(S.wq)+'".':'Nenhum item neste filtro.'):'Nenhuma mercadoria lançada nesta semana.'}</div>`;
-  return gl.map((o,gi)=>{const rr=o.rows.filter(r=>r.i.rec).length,all=o.rows.length;return`<div class="card"><div class="ntop"><b>${esc(o.name)}</b><span>${rr}/${all} recebidos</span></div>
-  ${o.rows.sort((x,y)=>x.n.date.localeCompare(y.n.date)||x.i.product.localeCompare(y.i.product)).map(({n,i})=>`<div class="it" style="align-items:center"><button class="chk ${i.rec?'on':''}" onclick="toggleRec('${n.id}','${i.id}')" aria-label="Confirmar recebido">${i.rec?'✓':''}</button>
-  <div style="flex:1;min-width:0"><b>${esc(i.product)}</b><small>${esc(i.brand||'Sem marca')} · ${S.wAll?fmtD(n.date):fmtD(n.date).slice(0,5)} · ${i.nodiv?'sem divisão':`<span class="nfc">NF ${i.qtyNF}</span> · <span class="rcc">RC ${i.qtyRC}</span>`}</small>${i.obs?`<small style="color:var(--bad);font-weight:600">Obs: ${esc(i.obs)}</small>`:''}</div>
-  <div class="q">${i.qtyTotal} un.<br><button class="lk" onclick="obsModal('${n.id}','${i.id}')">${i.obs?'Editar obs.':'+ Obs.'}</button></div></div>`).join('')}
-  ${rr<all?`<button class="btn sec sm" style="margin-top:8px" onclick="recGrp(${gi})">${q?'Marcar os itens encontrados':'Marcar todos deste fornecedor'}</button>`:''}</div>`}).join('');
-}
-function vSemana(){
-  S.wk=S.wk||0;S.wf=S.wf||'all';
-  const[a,z]=wkRange(S.wk),ns=wkNotes();
-  let tot=0,ok=0,un=0,uok=0;
-  ns.forEach(n=>n.items.forEach(i=>{tot++;un+=i.qtyTotal;if(i.rec){ok++;uok+=i.qtyTotal}}));
-  const older=S.wAll?0:vis().filter(n=>n.date<a).reduce((s,n)=>s+n.items.filter(i=>!i.rec).length,0);
-  const lab=`${fmtD(a).slice(0,5)} a ${fmtD(z)}`,pc=tot?Math.round(ok/tot*100):0;
-  const ttl=S.wAll?'Todas as semanas':S.wk===0?'Esta semana':S.wk===-1?'Semana passada':S.wk===1?'Próxima semana':'Semana';
-  $('main').innerHTML=`<div class="card"><div class="ntop" style="align-items:center"><button class="btn sec sm" onclick="S.wAll=false;S.wk--;render()" aria-label="Semana anterior">◀</button>
-  <div style="text-align:center"><b>${ttl}</b>${S.wAll?'':`<div style="font-size:13px;color:var(--mut)">${lab}</div>`}</div>
-  <button class="btn sec sm" onclick="S.wAll=false;S.wk++;render()" aria-label="Próxima semana">▶</button></div>
-  ${S.wk!==0||S.wAll?`<button class="btn sec sm" style="margin-top:10px;width:100%" onclick="S.wAll=false;S.wk=0;render()">Voltar para esta semana</button>`:''}
-  <div style="margin-top:12px;font-size:15px"><b>${ok} de ${tot}</b> itens recebidos <span style="color:var(--mut)">(${uok} de ${un} un.)</span></div>
-  <div class="bar"><i style="background:var(--ok);width:${pc}%"></i></div>
-  ${tot&&ok<tot?`<button class="btn ok sm" style="width:100%" onclick="confirmBox('Marcar todos os itens ${S.wAll?'listados':'desta semana'} como recebidos?',recWeek,'Marcar tudo')">Marcar tudo ${S.wAll?'':'da semana '}como recebido</button>`:''}</div>
-  ${older?`<div class="stat bad" style="margin:0 0 10px">${older} item(ns) pendente(s) em semanas anteriores. <button class="lk" onclick="S.wk--;render()">Ver semana anterior</button></div>`:''}
-  <input type="search" id="wkQ" placeholder="Buscar por nome ou marca" value="${esc(S.wq||'')}" autocomplete="off" oninput="S.wq=this.value;$('wkList').innerHTML=wkListHtml()" style="margin-bottom:10px">
-  <div class="chips">${[['all','Todos'],['pend','Pendentes'],['ok','Recebidos']].map(c=>`<button class="chip ${S.wf===c[0]?'on':''}" onclick="S.wf='${c[0]}';render()">${c[1]}</button>`).join('')}<button class="chip ${S.wAll?'on':''}" onclick="S.wAll=!S.wAll;render()">Todas as semanas</button></div>
-  <div id="wkList">${wkListHtml()}</div>`;
-}
-function recGrp(gi){
-  (S.grp[gi]||[]).forEach(([nid,iid])=>{const n=S.notes.find(x=>x.id===nid),i=n&&n.items.find(x=>x.id===iid);if(i&&!i.rec){i.rec=true;n.u=Date.now()}});
-  persist();render();toast('Itens marcados como recebidos');
-}
-function recWeek(){
-  wkNotes().forEach(n=>n.items.forEach(i=>{if(!i.rec){i.rec=true;n.u=Date.now()}}));
-  persist();render();toast('Itens marcados como recebidos');
-}
-function obsModal(nid,iid){
-  const i=S.notes.find(x=>x.id===nid).items.find(x=>x.id===iid);
-  modal(`<h3>Observação do item</h3><div style="color:var(--mut);font-size:14px">${esc(i.product)}</div><label>Ex.: faltou peça, veio com defeito, chegou 3 de 4</label><input id="oV" value="${esc(i.obs||'')}" autocomplete="off">
-  <button class="btn" onclick="saveObs('${nid}','${iid}')">Salvar</button><button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-}
-function saveObs(nid,iid){
-  const n=S.notes.find(x=>x.id===nid),i=n.items.find(x=>x.id===iid);i.obs=$('oV').value.trim();n.u=Date.now();persist();closeModal();render();toast('Observação salva');
-}
-
-/* ===== Metas semanais de venda por loja ===== */
-const goalOf=wk=>S.notes.find(n=>n.goal&&!n.del&&n.week===wk);
-function weekGoals(k){
-  const m=S.notes.find(n=>n.goal&&!n.del&&n.man&&n.week===k);if(m)return{NF:+m.NF||0,RC:+m.RC||0,man:true};
-  const t=tot(vis().filter(n=>n.date>=addDays(k,-7)&&n.date<=addDays(k,-1)));return{NF:t.NF.rev,RC:t.RC.rev,man:false};
-}
-const storeNm={NF:'Nova Fátima',RC:'Riachão'};
-const DN=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-const addDays=(ds,n)=>{const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const _hol={};
-function holidays(y){
-  if(_hol[y])return _hol[y];
-  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),hh=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,m=Math.floor((a+11*hh+22*l)/451),mo=Math.floor((hh+l-7*m+114)/31),da=((hh+l-7*m+114)%31)+1;
-  const easter=`${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`;
-  const o={};
-  [['01-01','Confraternização Universal'],['04-21','Tiradentes'],['05-01','Dia do Trabalho'],['09-07','Independência'],['10-12','Nossa Sra. Aparecida'],['11-02','Finados'],['11-15','Proclamação da República'],['11-20','Consciência Negra'],['12-25','Natal']].forEach(([md,n])=>o[`${y}-${md}`]={n,closed:true});
-  o[addDays(easter,-2)]={n:'Sexta-feira Santa',closed:true};
-  o[addDays(easter,-48)]={n:'Carnaval (facultativo)',closed:false};o[addDays(easter,-47)]={n:'Carnaval (facultativo)',closed:false};
-  o[addDays(easter,60)]={n:'Corpus Christi (facultativo)',closed:false};
-  return _hol[y]=o;
-}
-const holOf=ds=>holidays(+ds.slice(0,4))[ds]||null;
-const defOpen=(ds,i)=>{const hl=holOf(ds);return i<=5&&!(hl&&hl.closed)};
-function dayOpen(ds,i){const o=S.notes.find(n=>n.id==='dayx_'+ds&&!n.del);return o?!!o.open:defOpen(ds,i)}
-function toggleDate(ds,i){
-  const nw=!dayOpen(ds,i),o=S.notes.find(n=>n.id==='dayx_'+ds);
-  if(nw===defOpen(ds,i)){if(o){o.del=true;o.u=Date.now()}}
-  else{const r={goal:true,week:'dayx',date:ds,open:nw,u:Date.now(),del:false};if(o)Object.assign(o,r);else S.notes.push({id:'dayx_'+ds,...r})}
-  persist();render();toast(nw?'Dia aberto para vendas':'Dia fechado (meta redistribuída)');
-}
-function vMetas(){
-  if(S.mk==null)S.mk=new Date(todayISO()+'T12:00:00').getDay()===0?1:0;const[a,z]=wkRange(S.mk),wg=weekGoals(a),pa=addDays(a,-7),pz=addDays(a,-1),tw=tot(vis().filter(n=>n.date>=pa&&n.date<=pz)),ng=weekGoals(addDays(a,7));
-  const sales=S.notes.filter(n=>n.sale&&!n.del&&n.date>=a&&n.date<=z).sort((x,y)=>y.date.localeCompare(x.date)||(y.u||0)-(x.u||0));
-  const dates=[...Array(7)].map((_,i)=>addDays(a,i)),today=todayISO(),cur=S.mk===0,tIdx=cur?dates.indexOf(today):-1,act=dates.map((d,i)=>dayOpen(d,i)?i:-1).filter(i=>i>=0);
-  const S2=k=>{const l=sales.filter(s=>s.store===k),by=dates.map(d=>l.filter(s=>s.date===d).reduce((t,s)=>t+s.value,0));return{goal:wg[k],sold:by.reduce((x,y)=>x+y,0),list:l,by}};
-  const st={NF:S2('NF'),RC:S2('RC')},tg=st.NF.goal+st.RC.goal,ts=st.NF.sold+st.RC.sold;
-  const p=(s,g2)=>g2>0?Math.round(s/g2*100):0;
-  const plan=x=>{
-    const G=x.goal,base=act.length?G/act.length:0;let m=dates.map((_,i)=>act.includes(i)?base:0);
-    if(tIdx>=0){
-      const before=x.by.slice(0,tIdx).reduce((s,v)=>s+v,0),remB=Math.max(0,G-before),fromT=act.filter(i=>i>=tIdx).length,mT=act.includes(tIdx)&&fromT?remB/fromT:0;
-      const remA=Math.max(0,G-before-x.by[tIdx]),after=act.filter(i=>i>tIdx),mF=after.length?remA/after.length:0;
-      m=dates.map((_,i)=>i<tIdx?(act.includes(i)?base:0):i===tIdx?mT:(act.includes(i)?mF:0));
-    }
-    return m.map(v=>Math.round(v*100)/100);
-  };
-  const card=(k,cl,col)=>{const x=st[k],falta=Math.max(0,x.goal-x.sold),pc=p(x.sold,x.goal),m=x.goal>0?plan(x):null;
-  const hoje=m&&tIdx>=0?(()=>{const mt=m[tIdx],sv=x.by[tIdx],f=mt-sv;
-    if(!act.includes(tIdx)){const hl=holOf(today);return`<div class="stat" style="margin:0 0 8px">Hoje (${DN[tIdx]}) a loja está fechada${hl?' · feriado: '+hl.n:''} · meta redistribuída nos outros dias · vendido hoje ${money(sv)}</div>`}
-    return`<div class="stat ${f<=0.004?'ok':''}" style="margin:0 0 8px;font-size:15px">Hoje (${DN[tIdx]} ${fmtD(today).slice(0,5)}): meta <b>${money(mt)}</b> · vendido <b>${money(sv)}</b><br>${f>0.004?`Falta hoje: <b style="color:var(--bad)">${money(f)}</b>`:`Meta de hoje batida ✔${sv>mt+0.004?' (+'+money(sv-mt)+')':''}`}</div>`})():'';
-  const rows=m?m.map((v,i)=>{if(v<=0&&x.by[i]<=0)return'';const by=x.by[i],past=dates[i]<today||S.mk<0,done=v>0&&by>=v-0.004,diff=v-by;
-    const stt=v<=0?(by>0?`<span style="color:var(--ok)">+${money(by)}</span>`:'<span style="color:var(--mut)">folga</span>'):done?'<span style="color:var(--ok);font-weight:700">✔</span>':`<span style="color:${past?'var(--bad)':'var(--mut)'}">falta ${money(diff)}</span>`;
-    return`<div class="it" style="padding:7px 8px;font-size:13px;align-items:center;cursor:pointer;${i===tIdx?'background:#eaf0ff;border-radius:8px;':''}" onclick="saleModal('${k}','','${dates[i]}')"><span>${DN[i]} ${fmtD(dates[i]).slice(0,5)}</span><span style="text-align:right"><b>${money(by)}</b> de ${money(v)} ${stt}</span></div>`}).join(''):'';
-  return`<div class="card"><div class="ntop"><h3 class="${cl}" style="margin:0">${storeNm[k]} (${k})</h3><b>${x.goal?pc+'%':'—'}</b></div>
-  <div style="font-size:12px;color:var(--mut);margin:2px 0 8px">Mercadoria recebida na semana anterior: ${tw[k].u} un. · investido ${money(tw[k].inv)}</div>
-  <div class="bar" style="height:14px"><i style="width:${Math.min(100,pc)}%;background:${pc>=100?'var(--ok)':col}"></i></div>
-  <div class="kpis" style="margin:8px 0"><div class="kpi"><span>Meta da semana</span><b>${x.goal?money(x.goal):'Sem compras'}</b></div><div class="kpi"><span>Vendido</span><b>${money(x.sold)}</b></div></div>
-  ${x.goal?(falta>0.004?`<div class="stat" style="margin:0 0 8px">Falta na semana: <b>${money(falta)}</b></div>`:`<div class="stat ok" style="margin:0 0 8px">Meta da semana batida ✔ ${x.sold>x.goal+0.004?'(+'+money(x.sold-x.goal)+')':''}</div>`):''}
-  ${hoje}
-  <button class="btn sm" style="background:${col};margin:0 0 8px" onclick="saleModal('${k}')">+ Lançar venda</button>
-  ${rows?`<div style="font-size:12px;color:var(--mut);margin:4px 0">Meta por dia (toque no dia para lançar a venda)</div>${rows}`:''}
-  ${x.list.length?`<div style="font-size:12px;color:var(--mut);margin:10px 0 2px">Lançamentos</div>`+x.list.map(s=>`<div class="it" style="align-items:center"><div><b>${fmtD(s.date).slice(0,5)}</b>${s.desc?`<small>${esc(s.desc)}</small>`:''}</div><div class="q">${money(s.value)}<br><button class="lk" onclick="saleModal('${k}','${s.id}')">Editar</button></div></div>`).join(''):'<div class="empty" style="padding:10px 0;text-align:left;font-size:14px">Nenhuma venda lançada nesta semana.</div>'}</div>`};
-  const wk={};vis().forEach(n=>{{const k=addDays(weekStart(n.date),7);wk[k]=wk[k]||{g:0,s:0}}});S.notes.filter(n=>n.sale&&!n.del).forEach(n=>{const k=weekStart(n.date);(wk[k]=wk[k]||{g:0,s:0}).s+=n.value});Object.keys(wk).forEach(k=>{const w=weekGoals(k);wk[k].g=w.NF+w.RC});
-  const hist=Object.keys(wk).sort().reverse().filter(k=>k<a).slice(0,8);
-  const cur0=weekStart(todayISO());
-  $('main').innerHTML=`<div class="card"><div class="ntop" style="align-items:center"><button class="btn sec sm" onclick="S.mk--;render()" aria-label="Semana anterior">◀</button>
-  <div style="text-align:center"><b>Semana ${isoWeek(a)}${S.mk===0?' · esta semana':S.mk===-1?' · semana passada':S.mk===1?' · próxima semana':''}</b><div style="font-size:13px;color:var(--mut)">${fmtD(a).slice(0,5)} a ${fmtD(z)}${S.mk===1?' · vendas começam na segunda':''}</div></div>
-  <button class="btn sec sm" onclick="S.mk++;render()" aria-label="Próxima semana">▶</button></div>
-  ${S.mk!==0?`<button class="btn sec sm" style="margin-top:10px;width:100%" onclick="S.mk=0;render()">${S.mk===1?'Ver a semana atual':'Voltar para esta semana'}</button>`:''}
-  <div style="margin-top:12px;font-size:15px"><b>${money(ts)}</b> vendidos${tg?` de <b>${money(tg)}</b> (${p(ts,tg)}%)`:''}${tg&&tg>ts+0.004?` · <span style="color:var(--bad)">falta ${money(tg-ts)}</span>`:tg?' · <span style="color:var(--ok)">meta batida ✔</span>':''}</div>
-  <div class="bar"><i style="width:${Math.min(100,p(ts,tg))}%;background:${tg&&ts>=tg?'var(--ok)':'var(--pri)'}"></i></div>
-  <div style="font-size:12px;color:var(--mut);margin-top:8px">${wg.man?'Meta ajustada manualmente.':`Meta automática: venda prevista da mercadoria que chegou na semana anterior (${fmtD(pa).slice(0,5)} a ${fmtD(pz).slice(0,5)}), por loja. Vendas a partir de segunda.`}${tw.U.u+tw.N.u?` <span style="color:var(--bad)">${tw.U.u+tw.N.u} un. sem divisão não entram na meta.</span>`:''}</div>
-  <button class="btn sec sm" style="margin-top:8px;width:100%;font-size:13px" onclick="goalsModal()">Ajustar meta manualmente</button></div>
-  ${S.mk===0&&ng.NF+ng.RC>0?`<div class="card" style="padding:10px 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-size:13px;min-width:0"><b>Próxima semana (segunda ${fmtD(addDays(a,7)).slice(0,5)})</b><br><span class="nfc">NF ${money(ng.NF)}</span> · <span class="rcc">RC ${money(ng.RC)}</span></div><button class="btn sm" style="margin:0;padding:6px 10px;font-size:12px;width:auto;flex:none" onclick="S.mk=1;render();scrollTo(0,0)">Ver meta ›</button></div></div>`:''}
-  ${card('NF','nfc','var(--nf)')}${card('RC','rcc','var(--rc)')}
-  <div class="card"><h3>Dias de venda desta semana</h3><div style="font-size:13px;color:var(--mut)">Domingos e feriados nacionais já vêm fechados. Toque num dia para <b>abrir</b> (por exemplo, se vocês abrirem num domingo) ou <b>fechar</b> (feriado local, folga). A meta se redistribui pelos dias abertos.</div>
-  <div class="chips" style="margin:10px 0 0;flex-wrap:wrap">${dates.map((d,i)=>{const op=act.includes(i),hl=holOf(d);return`<button class="chip ${op?'on':''}" onclick="toggleDate('${d}',${i})">${DN[i]} ${fmtD(d).slice(0,5)}${hl?' · '+hl.n.replace(' (facultativo)','*'):''}</button>`}).join('')}</div>
-  <div style="font-size:12px;color:var(--mut);margin-top:8px">* ponto facultativo (a loja segue aberta, a menos que você feche).</div></div>
-  ${hist.length?`<div class="card"><h3>Semanas anteriores</h3>${hist.map(k=>{const o=wk[k],off=Math.round((Date.parse(k+'T00:00:00Z')-Date.parse(cur0+'T00:00:00Z'))/(7*864e5));return`<div class="it" style="align-items:center;cursor:pointer" onclick="S.mk=${off};render();scrollTo(0,0)"><div><b>${weekLbl(k)}</b><small>Meta ${o.g?money(o.g):'—'} · Vendido ${money(o.s)}</small></div><div class="q">${o.g?p(o.s,o.g)+'%':'—'}<small style="color:var(--pri)">ver ›</small></div></div>`}).join('')}</div>`:''}`;
-}
-function goalsModal(){
-  const a=wkRange(S.mk||0)[0],w=weekGoals(a);
-  modal(`<h3>Ajustar metas da semana</h3><div style="color:var(--mut);font-size:14px">${weekLbl(a)}<br>${w.man?'Hoje as metas estão ajustadas manualmente.':'Por padrão a meta é a venda prevista da mercadoria que chegou na semana anterior. Se preencher aqui, o valor manual passa a valer.'}</div>
-  <label class="nfc">Nova Fátima (NF): meta de vendas (R$)</label><input id="gNF" inputmode="decimal" value="${w.NF||''}">
-  <label class="rcc">Riachão (RC): meta de vendas (R$)</label><input id="gRC" inputmode="decimal" value="${w.RC||''}">
-  <button class="btn" onclick="saveGoals()">Salvar meta manual</button>${w.man?`<button class="btn sec" onclick="resetGoals()">Voltar ao cálculo automático</button>`:''}<button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-}
-function saveGoals(){
-  const a=wkRange(S.mk||0)[0],r={goal:true,man:true,week:a,NF:Math.max(0,num($('gNF').value)),RC:Math.max(0,num($('gRC').value)),u:Date.now(),del:false},o=S.notes.find(n=>n.id==='goal_'+a);
-  if(o)Object.assign(o,r);else S.notes.push({id:'goal_'+a,...r});
-  persist();closeModal();render();toast('Meta manual salva');
-}
-function resetGoals(){
-  const a=wkRange(S.mk||0)[0],o=S.notes.find(n=>n.id==='goal_'+a);if(o){o.del=true;o.u=Date.now()}
-  persist();closeModal();render();toast('Meta automática restaurada');
-}
-function saleModal(k,id,dt){
-  const[a,z]=wkRange(S.mk||0),t=todayISO(),e=id?S.notes.find(x=>x.id===id):{date:dt||(t>=a&&t<=z?t:a),store:k,value:'',desc:''};
-  modal(`<h3>${id?'Editar':'Lançar'} venda · ${storeNm[e.store]}</h3><label>Data</label><input type="date" id="sD" value="${e.date}" min="${a}" max="${z}">
-  <label>Valor vendido (R$)</label><input id="sV" inputmode="decimal" value="${e.value||''}">
-  <label>Observação (opcional)</label><input id="sN" value="${esc(e.desc||'')}" autocomplete="off">
-  <button class="btn" onclick="saveSale('${e.store}','${id||''}')">Salvar</button>${id?`<button class="btn bad" onclick="delSale('${id}')">Excluir venda</button>`:''}<button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-}
-function saveSale(k,id){
-  const v=num($('sV').value),d=$('sD').value;if(!(v>0)||!d)return toast('Informe a data e um valor maior que zero');
-  const r={sale:true,store:k,date:d,value:v,desc:$('sN').value.trim(),u:Date.now()};
-  if(id)Object.assign(S.notes.find(x=>x.id===id),r);else S.notes.push({id:uid(),...r});
-  persist();closeModal();render();toast('Venda lançada');
-}
-function delSale(id){confirmBox('Excluir esta venda?',()=>{const e=S.notes.find(x=>x.id===id);e.del=true;e.u=Date.now();persist();render();toast('Venda excluída')},'Excluir')}
-
-/* ===== Relatório ===== */
-function isoWeek(ds){const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+3-((d.getDay()+6)%7));const j=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-j)/864e5-3+((j.getDay()+6)%7))/7)}
-function weekEnd(k){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+6);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
-function weekLbl(k){return `Semana ${isoWeek(k)} · ${fmtD(k).slice(0,5)} a ${fmtD(weekEnd(k)).slice(0,5)}`}
-function weekHead(k){const ns=vis().filter(n=>weekStart(n.date)===k),u=ns.reduce((a,n)=>a+n.items.reduce((s,i)=>s+i.qtyTotal,0),0);return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 2px 8px"><b>${weekLbl(k)}</b><span style="font-size:13px;color:var(--mut)">${ns.length} nota(s) · ${u} un.</span></div>`}
-function weekStart(ds){const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
-function goWeek(k){
-  const cur=weekStart(todayISO());S.rwk=Math.round((Date.parse(k+'T00:00:00Z')-Date.parse(cur+'T00:00:00Z'))/(7*864e5));
-  S.rp='week';ls.set('cp_rp2','week');render();window.scrollTo(0,0);
-}
-function rrange(){
-  if(S.rp==='week')return wkRange(S.rwk||0);
-  if(S.rp==='custom')return[S.rF||'',S.rT||''];
-  if(S.rp==='all')return['',''];
-  const d=new Date();d.setDate(d.getDate()-(+S.rp===0?0:+S.rp-1));
-  return[new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),''];
-}
-function setRp(v){S.rp=v;ls.set('cp_rp2',v);render()}
-function setRange(){S.rF=$('rF').value;S.rT=$('rT').value;ls.set('cp_rf',S.rF);ls.set('cp_rt',S.rT);render()}
-function periodBar(cnt){
-  const[fr,to]=rrange();
-  const lbl=S.rp==='week'?`Semana ${isoWeek(weekStart(fr))} (${fmtD(fr).slice(0,5)} a ${fmtD(to)})`:S.rp==='custom'?(fr||to?`${fr?'de '+fmtD(fr):''} ${to?'até '+fmtD(to):''}`.trim():'Escolha as datas'):({'0':'Hoje','7':'Últimos 7 dias','30':'Últimos 30 dias',all:'Todo o período'})[S.rp];
-  const awm={};vis().forEach(n=>{awm[weekStart(n.date)]=1});awm[weekStart(todayISO())]=1;if(S.rp==='week')awm[weekStart(fr)]=1;
-  const wsel=Object.keys(awm).sort().reverse().map(k=>{const u=vis().filter(n=>weekStart(n.date)===k).reduce((a,n)=>a+n.items.reduce((s,i)=>s+i.qtyTotal,0),0);return`<option value="${k}" ${S.rp==='week'&&k===weekStart(fr)?'selected':''}>${weekLbl(k)} · ${u} un.</option>`}).join('');
-  return `<div class="chips">${[['week','Por semana'],['all','Todas as semanas'],['custom','Por data']].map(p=>`<button class="chip ${S.rp===p[0]?'on':''}" onclick="setRp('${p[0]}')">${p[1]}</button>`).join('')}</div>
-  ${S.rp==='week'?`<div class="card"><div class="ntop" style="align-items:center"><button class="btn sec sm" onclick="S.rwk=(S.rwk||0)-1;render()" aria-label="Semana anterior">◀</button>
-  <div style="text-align:center"><b>Semana ${isoWeek(weekStart(fr))}${(S.rwk||0)===0?' · esta semana':S.rwk===-1?' · semana passada':''}</b><div style="font-size:13px;color:var(--mut)">${fmtD(fr).slice(0,5)} a ${fmtD(to)}</div></div>
-  <button class="btn sec sm" onclick="S.rwk=(S.rwk||0)+1;render()" aria-label="Próxima semana">▶</button></div>
-  <label style="margin-top:12px">Ir para outra semana</label><select id="wSel" onchange="goWeek(this.value)">${wsel}</select></div>`:''}
-  ${S.rp==='custom'?`<div class="card"><div class="row"><div><label style="margin-top:0">De</label><input type="date" id="rF" value="${S.rF}" onchange="setRange()"></div><div><label style="margin-top:0">Até</label><input type="date" id="rT" value="${S.rT}" onchange="setRange()"></div></div></div>`:''}
-  <div style="font-size:13px;color:var(--mut);margin:-4px 2px 10px">Período: <b>${lbl}</b> · ${cnt} nota(s)</div>`;
-}
-function vRelatorio(){
-  const[fr,to]=rrange(),ns=vis().filter(n=>(!fr||n.date>=fr)&&(!to||n.date<=to)),t=tot(ns);
-  const bruto=t.rev-t.inv,avg=t.units?t.rev/t.units:0,avgB=t.units?t.inv/t.units:0,be=avg>0?Math.ceil(t.inv/avg):0;
-  const row=(l,v,c)=>`<div class="it" style="align-items:center"><span>${l}</span><b class="q" style="${c?'color:'+c:''}">${v}</b></div>`;
-  const sm={};ns.forEach(n=>{(sm[norm(n.supplier)]=sm[norm(n.supplier)]||[]).push(n)});
-  const sl=Object.entries(sm).map(([k,v])=>({k:v[0].supplier,...tot(v)})).sort((a,b)=>(b.rev-b.inv)-(a.rev-a.inv));
-  const pm={};ns.forEach(n=>n.items.forEach(i=>{const k=norm(i.product)||'-',o=pm[k]=pm[k]||{name:i.product,u:0,inv:0,rev:0};o.u+=i.qtyTotal;o.inv+=i.buy*i.qtyTotal;o.rev+=i.sell*i.qtyTotal}));
-  const pl=Object.values(pm).sort((a,b)=>(b.rev-b.inv)-(a.rev-a.inv));
-  const qm={};ns.forEach(n=>n.items.forEach(i=>{const k=norm(i.product)||'-',o=qm[k]=qm[k]||{name:i.product,u:0,nf:0,rc:0,nd:0,inv:0,rev:0};o.u+=i.qtyTotal;o.nf+=i.qtyNF;o.rc+=i.qtyRC;o.nd+=i.nodiv?i.qtyTotal:0;o.inv+=i.buy*i.qtyTotal;o.rev+=i.sell*i.qtyTotal}));
-  const ql=Object.values(qm).sort((a,b)=>b.u-a.u);
-  const wm={};ns.forEach(n=>{const k=weekStart(n.date);(wm[k]=wm[k]||[]).push(n)});
-  const wl=Object.entries(wm).sort((x,y)=>y[0].localeCompare(x[0])).map(([k,v])=>({k,...tot(v)}));
-  const rk=(i,name,u,inv,rev)=>`<div class="it"><div><b>${i+1}º ${esc(name)}</b><small>${u} un. · Compra ${money(inv)} · Venda ${money(rev)}</small></div><div class="q">${money(rev-inv)}<small>${pct(rev-inv,rev)}</small></div></div>`;
-  $('main').innerHTML=`${periodBar(ns.length)}
-  <div class="card"><h2>1. Resumo financeiro</h2>
-  ${row('Quantidade de peças',`${t.units} un.<small><span class="nfc">NF ${t.NF.u}</span> · <span class="rcc">RC ${t.RC.u}</span></small>`)}
-  ${row('Investimento em compras',money(t.inv))}
-  ${row('Faturamento previsto (venda)',money(t.rev))}
-  ${row('Lucro bruto',`${money(bruto)}<small>(${pct(bruto,t.rev)})</small>`)}</div>
-  <div class="card"><h2>Metas de venda</h2>
-  ${row('Preço médio de compra por peça',money(avgB))}
-  ${row('Preço médio de venda por peça',money(avg))}
-  ${row('Total a vender para atingir o faturamento previsto',money(t.rev))}
-  ${row('Mínimo a vender para cobrir o investimento',`${money(t.inv)}<small>≈ ${be} peças</small>`)}</div>
-  <div class="card"><h2>Compras por semana <span style="font-size:13px;font-weight:400;color:var(--mut)">(${wl.length})</span></h2>
-  ${wl.length?wl.map(w=>`<div class="it" style="align-items:center;cursor:pointer" onclick="goWeek('${w.k}')"><div><b>${weekLbl(w.k)}</b><small>${w.notes} nota(s) · ${w.units} un.</small><small>Compra ${money(w.inv)} · Venda ${money(w.rev)}</small></div><div class="q">${money(w.rev-w.inv)}<small>lucro ${pct(w.rev-w.inv,w.rev)}</small><small style="color:var(--pri)">ver semana ›</small></div></div>`).join(''):'<div class="empty" style="padding:10px 0;text-align:left">Sem notas no período.</div>'}</div>
-  <div class="card"><h2>Quantidade por modelo <span style="font-size:13px;font-weight:400;color:var(--mut)">(${ql.length} · ${t.units} un.)</span></h2>
-  ${ql.length?ql.map(x=>`<div style="padding:6px 0;border-top:1px solid var(--ln);font-size:14px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="min-width:0;overflow-wrap:anywhere">${esc(x.name)}</span><span style="white-space:nowrap"><b>${x.u}</b> <span style="color:var(--mut)">(</span><span class="nfc">${x.nf}</span><span style="color:var(--mut)">/</span><span class="rcc">${x.rc}</span><span style="color:var(--mut)">)</span>${x.nd?` <span style="color:var(--mut)">+${x.nd} s/div.</span>`:''}${x.nf+x.rc+x.nd<x.u?` <span style="color:var(--bad)">+${x.u-x.nf-x.rc-x.nd}?</span>`:''}</span></div><div style="font-size:12px;color:var(--mut);margin-top:1px">Médio por peça: compra ${money(x.u?x.inv/x.u:0)} · venda ${money(x.u?x.rev/x.u:0)}</div></div>`).join('')+'<div style="font-size:12px;color:var(--mut);margin-top:6px"><span class="nfc">verde = NF</span> · <span class="rcc">laranja = RC</span> · <span style="color:var(--mut)">s/div. = não dividido</span> · <span style="color:var(--bad)">+N? = falta dividir</span></div>':'<div class="empty" style="padding:10px 0;text-align:left">Sem notas no período.</div>'}</div>
-  <div class="card"><h2>2. Ranking por fornecedor / loja (${sl.length})</h2>${sl.length?sl.map((s,i)=>rk(i,s.k,s.units,s.inv,s.rev)).join(''):'<div class="empty" style="padding:10px 0;text-align:left">Nenhuma compra registrada ainda.</div>'}</div>
-  <div class="card"><h2>3. Ranking por peça (${pl.length})</h2>${pl.length?pl.map((s,i)=>rk(i,s.name,s.u,s.inv,s.rev)).join(''):'<div class="empty" style="padding:10px 0;text-align:left">Nenhuma peça registrada ainda.</div>'}</div>`;
-}
-
-/* ===== Campos de item (compartilhado entre Conferir e edição) ===== */
-function itemFields(p,it={}){
-  return `<label>Produto</label><input id="${p}Prod" value="${esc(it.product||'')}" autocomplete="off">
-  <label>Marca</label><input id="${p}Brand" value="${esc(it.brand||'')}" autocomplete="off">
-  ${isAdmin()?`<div class="row"><div><label>Compra (R$)</label><input id="${p}Buy" inputmode="decimal" value="${it.buy||''}" oninput="calc('${p}')"></div>
-  <div><label>Venda (R$)</label><input id="${p}Sell" inputmode="decimal" value="${it.sell||''}" oninput="calc('${p}')"></div></div>
-  <div class="calc"><span>Lucro unit.: <b id="${p}Lu">—</b></span><span>Margem: <b id="${p}Mg">—</b></span></div>
-  <div class="calc" style="display:block;line-height:1.8"><div style="display:flex;justify-content:space-between"><span>Total de compra</span><b id="${p}Tc">—</b></div><div style="display:flex;justify-content:space-between"><span>Total de venda</span><b id="${p}Tv">—</b></div><div style="display:flex;justify-content:space-between"><span>Lucro total</span><b id="${p}Tl">—</b></div></div>`:''}
-  <label>Quantidade total</label><input id="${p}Tot" inputmode="numeric" value="${it.qtyTotal||''}" oninput="onTot('${p}')">
-  <div class="row"><div><label class="nfc">Nova Fátima (NF)</label><input id="${p}NF" inputmode="numeric" value="${it.qtyNF??''}" oninput="onNF('${p}')" ${it.nodiv?'disabled':''}></div>
-  <div><label class="rcc">Riachão (RC)</label><input id="${p}RC" inputmode="numeric" value="${it.qtyRC??''}" oninput="onRC('${p}')" ${it.nodiv?'disabled':''}></div></div>
-  <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin-top:12px"><input type="checkbox" id="${p}ND" style="width:22px;height:22px;flex:none" onchange="onND('${p}')" ${it.nodiv?'checked':''}> Não dividir (poucas unidades)</label>
-  <div class="bar"><i class="a" id="${p}BA"></i><i class="b" id="${p}BB"></i></div><div class="stat" id="${p}St"></div>
-  <label>Observação (opcional — ex.: faltou peça, veio com defeito)</label><input id="${p}Obs" value="${esc(it.obs||'')}" autocomplete="off">
-  <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;margin-top:14px"><input type="checkbox" id="${p}Rec" style="width:22px;height:22px;flex:none" ${it.rec?'checked':''}> Item recebido</label>`;
-}
-function calc(p){
-  if(!isAdmin())return;
-  const b=num($(p+'Buy').value),s=num($(p+'Sell').value);
-  const q=int($(p+'Tot').value);
-  $(p+'Lu').textContent=s||b?money(s-b):'—';$(p+'Mg').textContent=s?pct(s-b,s):'—';
-  $(p+'Tc').textContent=q&&b?money(b*q):'—';$(p+'Tv').textContent=q&&s?money(s*q):'—';$(p+'Tl').textContent=q&&(b||s)?money((s-b)*q):'—';
-}
-function split(p){
-  const t=int($(p+'Tot').value),a=int($(p+'NF').value),b=int($(p+'RC').value),sum=a+b,st=$(p+'St');
-  const base=Math.max(t,sum,1);
-  $(p+'BA').style.width=a/base*100+'%';$(p+'BB').style.width=b/base*100+'%';
-  let ok=false;
-  if(!t){st.className='stat';st.textContent='Informe a quantidade total.'}
-  else if($(p+'ND').checked){st.className='stat ok';st.textContent='Sem divisão: o item ficará como "não dividido" entre as lojas.';ok=true}
-  else if(sum===t){st.className='stat ok';st.textContent=`Dividido corretamente: ${a} + ${b} = ${t}`;ok=true}
-  else if(sum<t){st.className='stat bad';st.textContent=`Faltam ${t-sum} un. para distribuir`}
-  else{st.className='stat bad';st.textContent=`Excede o total em ${sum-t} un.`}
-  const btn=$(p+'Ok');if(btn)btn.disabled=!(ok&&$(p+'Prod').value.trim());
-  return ok;
-}
-function onTot(p){const t=int($(p+'Tot').value),a=int($(p+'NF').value);if(!$(p+'ND').checked)$(p+'RC').value=Math.max(t-a,0);split(p);calc(p)}
-function onND(p){
-  const on=$(p+'ND').checked;$(p+'NF').disabled=on;$(p+'RC').disabled=on;
-  if(on){$(p+'NF').value=0;$(p+'RC').value=0;split(p)}else{$(p+'NF').value='';$(p+'RC').value='';onTot(p)}
-}
-function onNF(p){const t=int($(p+'Tot').value),a=int($(p+'NF').value);$(p+'RC').value=Math.max(t-a,0);split(p)}
-function onRC(p){const t=int($(p+'Tot').value),b=int($(p+'RC').value);$(p+'NF').value=Math.max(t-b,0);split(p)}
-function readItem(p,id,old){
-  return{id:id||uid(),product:$(p+'Prod').value.trim(),brand:$(p+'Brand').value.trim(),
-    buy:isAdmin()?Math.max(0,num($(p+'Buy').value)):(old?old.buy:0),sell:isAdmin()?Math.max(0,num($(p+'Sell').value)):(old?old.sell:0),
-    qtyTotal:int($(p+'Tot').value),qtyNF:$(p+'ND').checked?0:int($(p+'NF').value),qtyRC:$(p+'ND').checked?0:int($(p+'RC').value),nodiv:$(p+'ND').checked,rec:$(p+'Rec').checked,obs:$(p+'Obs').value.trim()};
-}
-function itemRow(i,extra=''){
-  return`<div class="it"><div><b>${esc(i.product)}</b><small>${esc(i.brand||'Sem marca')}</small>${i.obs?`<small style="color:var(--bad);font-weight:600">Obs: ${esc(i.obs)}</small>`:''}
-  ${isAdmin()?`<small>Compra ${money(i.buy)} · Venda ${money(i.sell)} · Lucro ${money((i.sell-i.buy)*i.qtyTotal)} (${pct(i.sell-i.buy,i.sell)})</small>`:''}${extra}</div>
-  <div class="q">${i.qtyTotal} un.<small><span class="nfc">NF ${i.qtyNF}</span> · <span class="rcc">RC ${i.qtyRC}</span></small>${i.nodiv?'<small style="color:var(--mut);font-weight:600">não dividido</small>':i.qtyNF+i.qtyRC!==i.qtyTotal?'<small style="color:var(--bad);font-weight:600">sem divisão</small>':''}</div></div>`;
-}
-
-/* ===== Conferir ===== */
-function vConferir(){
-  const d=S.draft;
-  if(d.step===1){
-    $('main').innerHTML=`<div class="card"><h2>Dados da nota</h2>
-    <label>Data da conferência</label><input id="dDate" type="date" value="${d.date}">
-    <label>Fornecedor</label><input id="dSup" value="${esc(d.supplier)}" autocomplete="off" autocorrect="off" spellcheck="false">
-    <label>Observação da nota (opcional)</label><input id="dObs" value="${esc(d.obs||'')}" autocomplete="off">
-    <button class="btn" onclick="startNote()">Continuar para os produtos</button></div>`;
-    return;
-  }
-  $('main').innerHTML=`<div class="card"><div class="ntop"><b>${esc(d.supplier)}</b><span>${fmtD(d.date)}</span></div>
-  <div class="acts"><button class="lk" onclick="S.draft.step=1;saveDraft();render()">Alterar data/fornecedor</button></div></div>
-  <div class="card"><h3>Novo produto</h3>${itemFields('f')}
-  <button class="btn" id="fOk" onclick="addItem()" disabled>Adicionar item</button></div>
-  <div class="card"><h3>Itens da nota (${d.items.length})</h3>
-  ${d.items.length?d.items.map(i=>itemRow(i,`<div class="acts" style="margin-top:4px"><button class="lk" onclick="editDraft('${i.id}')">Editar</button><button class="lk bad" onclick="rmDraft('${i.id}')">Remover</button></div>`)).join(''):'<div class="empty">Nenhum item lançado ainda.</div>'}
-  <button class="btn ok" onclick="finishNote()" ${d.items.length?'':'disabled'}>Concluir e salvar conferência</button></div>`;
-  $('fProd').oninput=()=>split('f');split('f');calc('f');
-}
-function startNote(){
-  const date=$('dDate').value,sup=$('dSup').value.trim();
-  if(!date||!sup)return toast('Informe a data e o fornecedor');
-  Object.assign(S.draft,{date,supplier:sup,obs:$('dObs').value.trim(),step:2});saveDraft();render();
-}
-function addItem(){
-  if(!split('f'))return toast('Confira a divisão entre as lojas');
-  S.draft.items.push(readItem('f'));saveDraft();render();toast('Item adicionado');
-  setTimeout(()=>$('fProd')&&$('fProd').focus(),50);
-}
-function editDraft(id){
-  const it=S.draft.items.find(x=>x.id===id);
-  modal(`<h3>Editar item</h3>${itemFields('m',it)}<button class="btn" id="mOk" onclick="saveDraftItem('${id}')">Salvar item</button><button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-  $('mProd').oninput=()=>split('m');split('m');calc('m');
-}
-function saveDraftItem(id){
-  if(!split('m'))return toast('Confira a divisão entre as lojas');
-  const k=S.draft.items.findIndex(x=>x.id===id);
-  S.draft.items[k]=readItem('m',id,S.draft.items[k]);saveDraft();closeModal();render();toast('Item atualizado');
-}
-function rmDraft(id){S.draft.items=S.draft.items.filter(i=>i.id!==id);saveDraft();render()}
-function finishNote(){
-  const d=S.draft;if(!d.items.length)return;
-  S.notes.push({id:uid(),date:d.date,supplier:d.supplier,obs:d.obs||'',items:d.items,u:Date.now()});
-  persist();S.draft={step:1,date:todayISO(),supplier:'',items:[]};saveDraft();
-  S.tab='historico';render();toast('Conferência salva');
-}
-
-/* ===== Histórico & Romaneios ===== */
-function romCard(){
-  const cur=weekStart(todayISO()),aw={};vis().forEach(n=>{aw[weekStart(n.date)]=1});aw[cur]=1;S.romWk=S.romWk||cur;aw[S.romWk]=1;
-  const opts=Object.keys(aw).sort().reverse().map(k=>{const u=vis().filter(n=>weekStart(n.date)===k).reduce((a,n)=>a+n.items.reduce((s,i)=>s+i.qtyTotal,0),0);return`<option value="${k}" ${k===S.romWk?'selected':''}>${weekLbl(k)} · ${u} un.</option>`}).join('');
-  return`<div class="card"><h3>Romaneio da semana</h3><select id="rWk" onchange="S.romWk=this.value">${opts}</select>
-  <div class="row"><button class="btn sm" style="background:var(--nf);margin-top:10px" onclick="showRom('week',S.romWk,'NF')">Nova Fátima</button>
-  <button class="btn sm" style="background:var(--rc);margin-top:10px" onclick="showRom('week',S.romWk,'RC')">Riachão</button></div></div>`;
-}
-function vHistorico(){
-  const all=vis().sort((a,b)=>b.date.localeCompare(a.date)||(b.u||0)-(a.u||0)),ns=all.slice(0,S.histN||30);
-  $('main').innerHTML=(isAdmin()?romCard():'')+
-  (ns.length?ns.map((n,ix)=>{
-    const t=tot([n]),wk=weekStart(n.date),head=(ix===0||wk!==weekStart(ns[ix-1].date))?weekHead(wk):'';
-    return head+`<div class="card"><div class="ntop"><b>${esc(n.supplier)}</b><span>${fmtD(n.date)}</span></div>
-    <div style="font-size:13px;color:var(--mut);margin:2px 0 6px">${t.items} itens · ${t.units} un. · <span class="nfc">NF ${t.NF.u}</span> · <span class="rcc">RC ${t.RC.u}</span> · <b style="color:${n.items.every(i=>i.rec)?'var(--ok)':'var(--rc)'}">Recebido ${n.items.filter(i=>i.rec).length}/${n.items.length}</b></div>
-    ${n.obs?`<div class="stat bad" style="margin:0 0 8px">Obs: ${esc(n.obs)}</div>`:''}
-    ${isAdmin()?`<div class="kpis" style="margin:6px 0 8px"><div class="kpi"><span>Total compra</span><b style="font-size:15px">${money(t.inv)}</b></div><div class="kpi"><span>Total venda</span><b style="font-size:15px">${money(t.rev)}</b></div><div class="kpi" style="grid-column:1/-1"><span>Lucro (${pct(t.rev-t.inv,t.rev)})</span><b style="font-size:15px">${money(t.rev-t.inv)}</b></div></div>`:''}
-    ${n.items.map(i=>itemRow(i,`<div class="acts" style="margin-top:4px"><button class="rc ${i.rec?'on':''}" onclick="toggleRec('${n.id}','${i.id}')">${i.rec?'✔ Recebido':'Confirmar recebido'}</button><button class="lk" onclick="editItem('${n.id}','${i.id}')">Editar item</button></div>`)).join('')}
-    <div class="acts"><button class="lk" onclick="recAll('${n.id}')">Marcar tudo recebido</button><button class="lk" onclick="addToNote('${n.id}')">+ Adicionar produto</button><button class="lk" onclick="editNote('${n.id}')">Editar nota</button>${isAdmin()?`<button class="lk" onclick="showRom('note','${n.id}','NF')">Romaneio NF</button><button class="lk" onclick="showRom('note','${n.id}','RC')">Romaneio RC</button><button class="lk bad" onclick="delNote('${n.id}')">Excluir</button>`:''}</div></div>`}).join(''):'<div class="empty">Nenhuma conferência salva ainda.<br>Use a aba Conferir para começar.</div>')+(all.length>ns.length?`<button class="btn sec" onclick="S.histN=(S.histN||30)+30;render()">Mostrar mais (${all.length-ns.length})</button>`:'');
-}
-function editNote(id){
-  const n=S.notes.find(x=>x.id===id);
-  modal(`<h3>Editar nota</h3><label>Data</label><input id="eDate" type="date" value="${n.date}"><label>Fornecedor</label><input id="eSup" value="${esc(n.supplier)}"><label>Observação da nota (ex.: faltou item deste fornecedor)</label><input id="eObs" value="${esc(n.obs||'')}">
-  <button class="btn" onclick="saveNote('${id}')">Salvar</button><button class="btn sec" onclick="addToNote('${id}')">+ Adicionar produto a esta nota</button><button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-}
-function toggleRec(nid,iid){
-  const n=S.notes.find(x=>x.id===nid),i=n.items.find(x=>x.id===iid);i.rec=!i.rec;n.u=Date.now();persist();render();toast(i.rec?'Item recebido':'Recebimento desfeito');
-}
-function recAll(nid){
-  const n=S.notes.find(x=>x.id===nid);n.items.forEach(i=>i.rec=true);n.u=Date.now();persist();render();toast('Todos os itens marcados como recebidos');
-}
-function addToNote(nid){
-  const n=S.notes.find(x=>x.id===nid);
-  modal(`<h3>Adicionar produto</h3><div style="color:var(--mut);font-size:14px">${esc(n.supplier)} · ${fmtD(n.date)}</div>${itemFields('m')}
-  <button class="btn" id="mOk" onclick="saveNewItem('${nid}')" disabled>Adicionar à nota</button><button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-  $('mProd').oninput=()=>split('m');split('m');calc('m');
-}
-function saveNewItem(nid){
-  if(!split('m'))return toast('Confira a divisão entre as lojas');
-  const n=S.notes.find(x=>x.id===nid);n.items.push(readItem('m'));n.u=Date.now();
-  persist();closeModal();render();toast('Produto adicionado à nota');
-}
-function saveNote(id){
-  const n=S.notes.find(x=>x.id===id),d=$('eDate').value,s=$('eSup').value.trim();
-  if(!d||!s)return toast('Preencha data e fornecedor');
-  Object.assign(n,{date:d,supplier:s,obs:$('eObs').value.trim(),u:Date.now()});persist();closeModal();render();toast('Nota atualizada');
-}
-function editItem(nid,iid){
-  const it=S.notes.find(x=>x.id===nid).items.find(x=>x.id===iid);
-  modal(`<h3>Editar item</h3>${itemFields('m',it)}<button class="btn" id="mOk" onclick="saveItem('${nid}','${iid}')">Salvar item</button>
-  ${isAdmin()?`<button class="btn bad" onclick="delItem('${nid}','${iid}')">Excluir item</button>`:''}<button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-  $('mProd').oninput=()=>split('m');split('m');calc('m');
-}
-function saveItem(nid,iid){
-  if(!split('m'))return toast('Confira a divisão entre as lojas');
-  const n=S.notes.find(x=>x.id===nid),k=n.items.findIndex(x=>x.id===iid);
-  n.items[k]=readItem('m',iid,n.items[k]);n.u=Date.now();persist();closeModal();render();toast('Item atualizado');
-}
-function delItem(nid,iid){
-  confirmBox('Excluir este item da nota?',()=>{
-    const n=S.notes.find(x=>x.id===nid);n.items=n.items.filter(x=>x.id!==iid);n.u=Date.now();
-    if(!n.items.length)n.del=true;persist();render();toast('Item excluído');
-  },'Excluir');
-}
-function delNote(id){
-  confirmBox('Excluir esta nota inteira? Você poderá recuperá-la apenas restaurando os dados.',()=>{
-    const n=S.notes.find(x=>x.id===id);n.del=true;n.u=Date.now();persist();render();toast('Nota excluída');
-  },'Excluir nota');
-}
-
-/* Romaneio */
-function romText(notes,store,title){
-  const nd=store==='ND',k='qty'+store,q=i=>nd?(i.nodiv?i.qtyTotal:0):i[k],nm=nd?'SEM DIVISÃO (poucas unidades)':store==='NF'?'NOVA FÁTIMA (NF)':'RIACHÃO (RC)';
-  let out=`*ROMANEIO ${nm}*\n${title}\n`,total=0,any=false;
-  notes.forEach(n=>{
-    const its=n.items.filter(i=>q(i)>0);if(!its.length)return;any=true;
-    out+=`\n*${n.supplier}* — ${fmtD(n.date)}\n`;
-    its.forEach(i=>{out+=`• ${q(i)}x ${i.product}${i.brand?' ('+i.brand+')':''}\n`;total+=q(i)});
-  });
-  return any?out+`\n*Total: ${total} un.*`:out+(nd?'\nNenhum item sem divisão.':'\nNenhum item para esta loja.');
-}
-function showRom(kind,ref,store){
-  const ns=kind==='week'?vis().filter(n=>weekStart(n.date)===ref):kind==='day'?vis().filter(n=>n.date===ref):vis().filter(n=>n.id===ref);
-  if(!ns.length)return toast(kind==='week'?'Nenhuma nota nesta semana':'Nenhuma nota nesta data');
-  const txt=romText(ns,store,kind==='week'?'Consolidado da '+weekLbl(ref):kind==='day'?'Consolidado do dia '+fmtD(ref):'Nota de '+ns[0].supplier);
-  modal(`<h3>Romaneio ${store==='NF'?'Nova Fátima':store==='RC'?'Riachão':'sem divisão'}</h3>
-  <div class="chips" style="margin:8px 0"><button class="chip ${store==='NF'?'on':''}" onclick="showRom('${kind}','${ref}','NF')">NF</button><button class="chip ${store==='RC'?'on':''}" onclick="showRom('${kind}','${ref}','RC')">RC</button><button class="chip ${store==='ND'?'on':''}" onclick="showRom('${kind}','${ref}','ND')">Sem divisão</button></div>
-  <textarea id="romTx" readonly>${esc(txt)}</textarea>
-  <button class="btn" onclick="copyRom()">Copiar texto</button>
-  <button class="btn ok" onclick="location.href='https://wa.me/?text='+encodeURIComponent($('romTx').value)">Enviar no WhatsApp</button>
-  <button class="btn sec" onclick="closeModal()">Fechar</button>`);
-}
-async function copyRom(){
-  const t=$('romTx');
-  try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();t.setSelectionRange(0,1e9);document.execCommand('copy')}
-  toast('Romaneio copiado');
-}
-
-/* ===== Utilitário de texto ===== */
-const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
-
-/* ===== Verificação dos dados ===== */
-function checkModal(){
-  const L={nodiv:[],exc:[],zero:[],noval:[],loss:[],dup:[]},seen={};let items=0,sT=0,sN=0,sR=0,sD=0;
-  vis().forEach(n=>n.items.forEach(i=>{
-    const r={n,i},s=i.qtyNF+i.qtyRC;items++;sT+=i.qtyTotal;sN+=i.qtyNF;sR+=i.qtyRC;if(i.nodiv)sD+=i.qtyTotal;
-    if(i.qtyTotal<=0)L.zero.push(r);else if(i.nodiv){}else if(s<i.qtyTotal)L.nodiv.push(r);else if(s>i.qtyTotal)L.exc.push(r);
-    if(i.buy<=0||i.sell<=0)L.noval.push(r);else if(i.sell<i.buy)L.loss.push(r);
-    const k=[norm(n.supplier),n.date,norm(i.product),i.qtyTotal,i.buy].join('|');if(seen[k])L.dup.push(r);else seen[k]=1;
-  }));
-  const T={nodiv:['Sem divisão entre as lojas',i=>`faltam ${i.qtyTotal-i.qtyNF-i.qtyRC} un. para distribuir`],exc:['Divisão maior que o total',i=>`excede em ${i.qtyNF+i.qtyRC-i.qtyTotal} un.`],zero:['Quantidade total zerada',()=>'informe a quantidade'],noval:['Sem valor de compra ou de venda',i=>`compra ${money(i.buy)} · venda ${money(i.sell)}`],loss:['Venda menor que a compra',i=>`compra ${money(i.buy)} · venda ${money(i.sell)}`],dup:['Possíveis itens duplicados',()=>'mesmo fornecedor, data, produto, quantidade e valor']};
-  const bad=Object.values(L).reduce((a,l)=>a+l.length,0),pend=vis().reduce((a,n)=>a+n.items.filter(i=>!i.rec).length,0);
-  modal(`<h3>Verificar dados</h3>
-  <div class="stat ${bad?'bad':'ok'}">${bad?`${bad} ponto(s) para conferir`:'Tudo certo com os dados'} · ${vis().length} nota(s) · ${items} item(ns)</div>
-  <div class="stat ${sN+sR+sD===sT?'ok':'bad'}" style="margin-top:6px">Peças: total ${sT} · NF ${sN} + RC ${sR}${sD?` + não dividido ${sD}`:''} = ${sN+sR+sD}${sN+sR+sD===sT?' ✔':' (diferença de '+Math.abs(sT-sN-sR-sD)+')'}</div>
-  <div class="stat" style="margin-top:6px">Itens ainda não recebidos: ${pend}</div>
-  ${Object.keys(L).filter(k=>L[k].length).map(k=>`<h3 style="margin:14px 0 2px;font-size:16px">${T[k][0]} (${L[k].length})</h3>${L[k].slice(0,40).map(r=>`<div class="it" style="align-items:center"><div><b>${esc(r.i.product)}</b><small>${esc(r.n.supplier)} · ${fmtD(r.n.date)} · ${T[k][1](r.i)}</small></div><button class="lk" onclick="editItem('${r.n.id}','${r.i.id}')">Editar</button></div>`).join('')}${L[k].length>40?`<div class="empty" style="padding:6px">+ ${L[k].length-40} itens</div>`:''}`).join('')}
-  <button class="btn sec" onclick="closeModal()">Fechar</button>`);
-}
-
-/* ===== Menu do administrador ===== */
-function pwField(id,ac='off'){return`<div class="pw"><input id="${id}" type="password" autocomplete="${ac}" required><button type="button" onclick="togglePw('${id}',this)">Mostrar</button></div>`}
-function togglePw(id,b){const i=$(id),show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Ocultar':'Mostrar'}
-function pwdModal(){
-  modal(`<h3>Alterar senha do administrador</h3><label>Senha atual</label>${pwField('pc','current-password')}<label>Nova senha (mín. 4 caracteres)</label>${pwField('pn','new-password')}<label>Confirmar nova senha</label>${pwField('pr','new-password')}
-  <div class="err" id="pe"></div><button class="btn" onclick="savePwd()">Salvar senha</button><button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-}
-async function savePwd(){
-  const stored=ls.get('cp_pwd',null),cur=await hash($('pc').value);
-  if(cur!==(stored||await hash('12345')))return $('pe').textContent='Senha atual incorreta.';
-  const n=$('pn').value;
-  if(n.length<4)return $('pe').textContent='A nova senha precisa ter ao menos 4 caracteres.';
-  if(n!==$('pr').value)return $('pe').textContent='A confirmação não confere.';
-  ls.set('cp_pwd',await hash(n));closeModal();toast('Senha alterada');
-}
-function clearData(){
-  confirmBox('Limpar todas as notas? Uma cópia de segurança será guardada para restauração.',()=>{
-    const arr=S.notes.filter(n=>!n.del&&!n.sale&&!n.goal);ls.set('cp_backup',arr);const now=Date.now();
-    arr.forEach(n=>{n.del=true;n.u=now});persist();render();toast('Dados limpos');
-  },'Limpar dados');
-}
-function restoreData(){
-  const b=ls.get('cp_backup',[]);
-  if(!b.length)return toast('Não há cópia para restaurar');
-  confirmBox(`Restaurar ${b.length} nota(s) da última limpeza?`,()=>{
-    const now=Date.now();b.forEach(n=>{const o=S.notes.find(x=>x.id===n.id);const r={...n,del:false,u:now};o?Object.assign(o,r):S.notes.push(r)});
-    persist();render();toast('Dados restaurados');
-  },'Restaurar');
-}
-
-/* ===== Backup manual (os dados ficam só neste aparelho) ===== */
-function backupModal(){
-  modal(`<h3>Backup dos dados</h3><p style="font-size:14px;color:var(--mut)">Copie o texto abaixo e guarde no WhatsApp, Notas ou e-mail. Serve para recuperar ou levar os dados a outro aparelho.</p><textarea id="bkT" readonly>${esc(JSON.stringify(S.notes))}</textarea><button class="btn" onclick="copyBk()">Copiar backup</button><button class="btn sec" onclick="closeModal()">Fechar</button>`);
-}
-async function copyBk(){const t=$('bkT');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();t.setSelectionRange(0,1e9);document.execCommand('copy')}toast('Backup copiado')}
-function importModal(){
-  modal(`<h3>Importar backup</h3><p style="font-size:14px;color:var(--mut)">Cole o texto do backup. Ele será mesclado com os dados atuais.</p><textarea id="imT"></textarea><button class="btn" onclick="doImport()">Importar</button><button class="btn sec" onclick="closeModal()">Cancelar</button>`);
-}
-function doImport(){
-  try{const a=clean(JSON.parse($('imT').value));if(!a.length)throw 0;S.notes=merge(S.notes,a);persist();closeModal();render();toast(a.length+' registro(s) importado(s)')}catch(e){toast('Backup inválido')}
-}
-
-/* ===== Instalação como app (PWA) ===== */
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function makeIcon(n){
-  const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');
-  x.fillStyle='#101c2e';x.fillRect(0,0,n,n);
-  x.fillStyle='#0e7c6b';x.fillRect(n*.2,n*.58,n*.28,n*.22);x.fillStyle='#c2570c';x.fillRect(n*.52,n*.58,n*.28,n*.22);
-  x.fillStyle='#fff';x.font='800 '+n*.3+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('CP',n/2,n*.36);
-  return c.toDataURL('image/png');
-}
-function setupPWA(){
-  try{
-    const i192=makeIcon(192),i512=makeIcon(512),link=document.createElement('link');
-    link.rel='apple-touch-icon';link.href=makeIcon(180);document.head.appendChild(link);
-    const base=new URL('./',location.href).href;
-    const man={name:'ConferePro',short_name:'ConferePro',start_url:base,scope:base,display:'standalone',orientation:'portrait',background_color:'#101c2e',theme_color:'#101c2e',
-      icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'}]};
-    const m=document.createElement('link');m.rel='manifest';m.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(m);
-  }catch(e){}
-  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-let installEv=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
-window.addEventListener('appinstalled',()=>{installEv=null;toast('App instalado')});
-async function installApp(){
-  if(installEv){installEv.prompt();await installEv.userChoice;installEv=null;return}
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  modal(`<h3>Instalar o ConferePro</h3>${ios
-    ?'<p>No iPhone, abra esta página no <b>Safari</b>, toque no botão <b>Compartilhar</b> (quadrado com seta para cima) e escolha <b>Adicionar à Tela de Início</b>. Depois use sempre o ícone da tela inicial.</p>'
-    :/android/i.test(navigator.userAgent)?'<p>No Android, abra no <b>Chrome</b>, toque no menu <b>⋮</b> (canto superior) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>'
-    :'<p>No computador, use o <b>Chrome</b> ou o <b>Edge</b> e clique no ícone de instalar na barra de endereço.</p>'}
-  <p style="color:var(--mut);font-size:14px">O ícone aparece na tela inicial e o app abre em tela cheia, como um aplicativo normal.</p><button class="btn" onclick="closeModal()">Entendi</button>`);
-}
-
-/* ===== Início ===== */
-let errT=0;
-window.addEventListener('error',e=>{if(!e.message||Date.now()-errT<5000)return;errT=Date.now();toast('Algo deu errado. Se continuar, atualize a página.')});
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-setupPWA();
-render();
-</script>
+<script src="js/app.js"></script>
 </body>
 </html>
