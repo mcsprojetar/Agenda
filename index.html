@@ -88,6 +88,13 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 summary{cursor:pointer}
 #nav button{padding:6px 0}
 #nav button span{font-size:.66rem}
+#nav{overflow-x:auto}#nav button{flex:1 0 auto;min-width:62px}
+.mchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.mchip{flex:0 0 auto;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:8px 12px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:84px}
+.mchip span{font-size:.72rem;color:var(--mute)}
+.mchip.on{background:var(--ac);border-color:var(--ac);color:var(--acx)}.mchip.on span{color:var(--acx)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
+.rem.proj{border-style:dashed;opacity:.85}
 .rr button.gray{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
 </style>
 </head>
@@ -210,10 +217,17 @@ summary{cursor:pointer}
 </div>
 <div id="flist"></div>
 </section>
+<section id="v-mes" hidden>
+<div class="mchips" id="mchips"></div>
+<div class="mhead"><button class="gray2" data-md="-1">◀</button><strong id="mlabel"></strong><button class="gray2" data-md="1">▶</button></div>
+<div class="sum" id="msum"></div>
+<div id="mlist"></div>
+</section>
 <p class="note">Os dados ficam salvos neste aparelho e navegador.</p>
 </main>
 <nav id="nav">
   <button data-v="home" class="on">🏠<span>Início</span></button>
+  <button data-v="mes">📅<span>Meses</span></button>
   <button data-v="contas">📋<span>Contas</span></button>
 <button data-v="lemb">🔔<span>Lembretes</span></button>
 <button data-v="hist">📜<span>Histórico</span></button>
@@ -293,7 +307,7 @@ $("list").onclick=function(e){var b=e.target.closest("button");if(!b)return;var 
  else if(a==="del"){if(armed===id){var di=items.filter(function(x){return x.id===id})[0];if(di&&di.fixId)skipFix(di.fixId,di.ym);items=items.filter(function(x){return x.id!==id});armed=null;persist()}else{armed=id;setTimeout(function(){if(armed===id){armed=null;render()}},3000)}}
  render()};
 document.querySelector(".tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;filter=b.dataset.f;document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});render()};
-function show(v){$("v-home").hidden=v!=="home";$("v-contas").hidden=v!=="contas";$("v-lemb").hidden=v!=="lemb";$("v-hist").hidden=v!=="hist";$("v-rel").hidden=v!=="rel";$("v-fix").hidden=v!=="fix";if(v==="hist")renderH();if(v==="rel")renderR();if(v==="fix")renderF();document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});window.scrollTo(0,0)}
+function show(v){$("v-home").hidden=v!=="home";$("v-contas").hidden=v!=="contas";$("v-lemb").hidden=v!=="lemb";$("v-hist").hidden=v!=="hist";$("v-rel").hidden=v!=="rel";$("v-fix").hidden=v!=="fix";$("v-mes").hidden=v!=="mes";if(v==="hist")renderH();if(v==="rel")renderR();if(v==="fix")renderF();if(v==="mes")renderM();document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});window.scrollTo(0,0)}
 $("nav").onclick=function(e){var b=e.target.closest("button");if(b)show(b.dataset.v)};
 $("goNew").onclick=function(){show("contas");$("fn").focus()};
 $("agenda").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.edit){editBill(b.dataset.edit);return}if(!b.dataset.pay)return;items=items.map(function(i){if(i.id===b.dataset.pay){i.paid=true;i.paidAt=Date.now()}return i});persist();render()};
@@ -397,6 +411,38 @@ $("flist").onclick=function(e){var b=e.target.closest("button");if(!b||!b.datase
  else if(a==="pause"){f.active=!f.active;persistF();genFix();render()}
  else if(a==="del"){if(fArm===id){fix=fix.filter(function(x){return x.id!==id});items=items.filter(function(i){return!(i.fixId===id&&!i.paid)});fArm=null;persistF();persist();render()}else{fArm=id;setTimeout(function(){if(fArm===id){fArm=null;renderF()}},3000)}}
  renderF()};
+var mv=null,MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+function monthData(y,m){var ym=ymOf(y,m),n=new Date(),cur=ymOf(n.getFullYear(),n.getMonth()),real=items.filter(function(i){return i.date.slice(0,7)===ym}),pr=[];
+ if(ym>=cur)fix.forEach(function(f){if(!f.active||ym<f.from||(f.skip||[]).indexOf(ym)>-1)return;if(items.some(function(i){return i.fixId===f.id&&i.ym===ym}))return;pr.push({name:f.name,value:f.value,date:fdate(y,m,f.day),proj:true})});
+ return{ym:ym,real:real,pr:pr}}
+function renderM(){
+ if(!mv){var t0=new Date();mv={y:t0.getFullYear(),m:t0.getMonth()}}
+ var n=new Date(),ch="",y=mv.y,m=mv.m;
+ for(var k=0;k<7;k++){var dt=new Date(n.getFullYear(),n.getMonth()+k,1),dd=monthData(dt.getFullYear(),dt.getMonth()),tt=dd.real.concat(dd.pr).reduce(function(s,i){return s+i.value},0),on=dt.getFullYear()===y&&dt.getMonth()===m;
+  ch+='<button class="mchip'+(on?' on':'')+'" data-my="'+dt.getFullYear()+'" data-mm="'+dt.getMonth()+'"><b>'+MN[dt.getMonth()].slice(0,3)+'</b><span>'+brl(tt)+'</span></button>'}
+ $("mchips").innerHTML=ch;
+ var md=monthData(y,m),all=md.real.concat(md.pr),tot=0,pg=0,ap=0;
+ all.forEach(function(i){tot+=i.value;if(i.paid)pg+=i.value;else ap+=i.value});
+ $("mlabel").textContent=MN[m]+" de "+y;
+ $("msum").innerHTML='<div><small>Total do mês</small><strong>'+brl(tot)+'</strong></div><div><small>Pago</small><strong style="color:var(--ok)">'+brl(pg)+'</strong></div><div><small>A pagar</small><strong style="color:var(--red)">'+brl(ap)+'</strong></div>';
+ var rows=[];
+ md.real.forEach(function(i){rows.push({d:i.date,t:"c",i:i})});
+ md.pr.forEach(function(i){rows.push({d:i.date,t:"p",i:i})});
+ rem.forEach(function(r){if(!r.done&&r.date.slice(0,7)===md.ym)rows.push({d:r.date,t:"l",i:r})});
+ if(!rows.length){$("mlist").innerHTML='<div class="empty">Nada programado para este mês.</div>';return}
+ var gp={};rows.forEach(function(r){(gp[r.d]=gp[r.d]||[]).push(r)});
+ var out="";
+ Object.keys(gp).sort().forEach(function(k){var l=gp[k],p=k.split("-"),w=new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("pt-BR",{weekday:"short"}),sub=l.reduce(function(s,r){return s+(r.t==="l"?0:r.i.value)},0);
+  out+='<div class="gh">'+w+', '+fmtDate(k)+(sub?' · '+brl(sub):'')+'</div>'+l.map(function(r){var i=r.i;
+   if(r.t==="l")return '<div class="rem"><div><b>🔔 '+esc(i.text)+'</b><div class="meta">Lembrete'+(i.time?' · '+i.time:'')+'</div></div></div>';
+   if(r.t==="p")return '<div class="rem proj"><div><b>'+esc(i.name)+'</b><span class="tag">Previsto · conta fixa</span></div><div class="rr"><span class="val">'+brl(i.value)+'</span></div></div>';
+   var s=status(i);return '<div class="rem '+s.c+'"><div><b>'+esc(i.name)+'</b>'+(i.info?'<div class="info">📌 '+esc(i.info)+'</div>':'')+'<span class="tag '+s.c+'">'+s.t+'</span></div><div class="rr"><span class="val">'+brl(i.value)+'</span><button class="gray" data-me="'+i.id+'">Editar</button>'+(i.paid?'':'<button data-mp="'+i.id+'">✓ Pago</button>')+'</div></div>'}).join("")});
+ $("mlist").innerHTML=out}
+$("mchips").onclick=function(e){var b=e.target.closest("button");if(!b)return;mv={y:+b.dataset.my,m:+b.dataset.mm};renderM()};
+document.querySelector(".mhead").onclick=function(e){var b=e.target.closest("button");if(!b)return;var nd=new Date(mv.y,mv.m+(+b.dataset.md),1);mv={y:nd.getFullYear(),m:nd.getMonth()};renderM()};
+$("mlist").onclick=function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.me){editBill(b.dataset.me);return}
+ if(b.dataset.mp){items=items.map(function(i){if(i.id===b.dataset.mp){i.paid=true;i.paidAt=Date.now()}return i});persist();render();renderM()}};
 load();loadL();loadFix();genFix();render();renderL();renderF();setP("mes");
 })();
 </script>
