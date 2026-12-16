@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <title>Agenda de Contas a Pagar</title>
 <meta name="description" content="Agenda de contas a pagar com fornecedores, valores, vencimentos, lembretes, histórico e relatório de gastos.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mute:#6b6a65;--bd:#e3e1da;--ac:#1f6f5c;--acx:#fff;--red:#b3261e;--redbg:#fdeceb;--amb:#8a5a00;--ambbg:#fff3d6;--ok:#2e7d32;--okbg:#e6f4e7;
@@ -340,5 +344,6 @@ $("bkImp").onclick=function(){try{var d=JSON.parse($("bk").value);if(!d||!Array.
 load();loadL();render();renderL();setP("mes");
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
